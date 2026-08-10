@@ -1,0 +1,19 @@
+{
+  "schema": "ADworkflo.task_spec.v2",
+  "configured": true,
+  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "module": "canvas-text-node",
+  "goal": "Make text-node editing commit only confirmed IME content and resize only from committed content.",
+  "depends_on": [],
+  "acceptance_criteria": [
+    "No placeholder is rendered for empty text nodes.",
+    "Composition updates remain local until composition end.",
+    "The composition-end value is committed exactly once.",
+    "Height measurement skips composing input and runs after final commit."
+  ],
+  "verification": [
+    "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs",
+    "node node_modules/typescript/bin/tsc --noEmit"
+  ],
+  "risk_level": "medium"
+}
