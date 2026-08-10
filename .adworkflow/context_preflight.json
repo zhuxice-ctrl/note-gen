@@ -1,32 +1,29 @@
 {
   "schema": "ADworkflo.context_preflight.v1",
-  "task_id": "zeroxb-release-main-consolidation-0.32.2-2026-08-02",
+  "task_id": "canvas-text-ime-composition-2026-08-10",
   "status": "accepted",
-  "graph_revision": "ec72557b503240796a859d23b172d87cdab20aee",
-  "slice_revision": "manual-l2-release-main-consolidation-2026-08-02",
-  "confidence": 0.96,
+  "graph_revision": "manual-canvas-text-ime-2026-08-10",
+  "slice_revision": "manual-l2-canvas-text-ime-2026-08-10",
+  "confidence": 0.9,
   "confidence_threshold": 0.8,
   "freshness": {
     "fresh": true,
-    "changed": [".adworkflow/task_spec.json"],
+    "changed": [".adworkflow/task_spec.json", "docs/superpowers/specs/2026-08-10-canvas-text-ime-design.md"],
     "missing": ["prepare_context.py"],
     "added": [],
     "config_changed": true
   },
   "provider_capabilities": [],
   "missing_capabilities": {
-    "semantic-codegraph": "Not available for the manual fallback; branch graph, release configuration and focused contracts were read directly.",
+    "semantic-codegraph": "A codegraph provider is unavailable; the text-node component, height event consumer, sizing helper, and focused tests are read directly.",
     "prepare_context.py": "Executable is not installed or discoverable."
   },
   "invalid_reasons": [],
-  "expansion_reasons": ["Release spans Git ancestry, Windows packaging and local installer behavior; all are explicitly included in the read-first context."],
+  "expansion_reasons": ["IME composition crosses the text-node component, React Flow node updates, ResizeObserver measurement, and pure sizing helpers."],
   "required_actions": [
-    "Record every divergent branch and the strategy used to preserve it.",
-    "Run post-merge impact analysis before packaging.",
-    "Verify installer file hash and local install exit code before pushing main."
+    "Keep IME provisional values local until composition end.",
+    "Guard every text-node height publish while composition is active.",
+    "Run an independent review and post-edit impact analysis before completion."
   ],
-  "critical_unresolved_edges": [],
-  "expansion_history": [
-    {"timestamp": "2026-08-02T00:00:00Z", "action": "manual_release_preflight_after_prepare_context_unavailable"}
-  ]
+  "critical_unresolved_edges": []
 }
