@@ -1,18 +1,22 @@
 {
   "schema": "ADworkflo.review_findings.v1",
-  "task_id": "zeroxb-release-main-consolidation-0.32.2-2026-08-02",
+  "task_id": "canvas-text-ime-composition-2026-08-10",
   "status": "approved",
-  "reviewer": "deterministic read-only release audit",
-  "source_revision": "main:94a7182a9d1d59de2d16b73192c57ec8c16ea2de",
+  "reviewer": "post-implementation read-only review",
+  "source_revision": "main:115a4ec0",
   "review_basis": [
-    "Verified the exact mainline code remained unchanged by each ours-strategy merge while the remote parent histories became reachable.",
-    "Verified zero remaining unique commits for origin/dev, origin/feat/agent-permission-policy, origin/feat/canvas-workspace, origin/foundation/notegen-636d4f8, origin/release, upstream/dev, foundation/notegen-636d4f8 and codex/canvas-growth-zoom-minimap-tags.",
-    "Verified version 0.32.2 in Tauri config, NSIS artifact hash, silent installation exit code and installed/release binary hash identity.",
-    "Verified Canvas 301/301, TypeScript, Rust check, Tauri build and whitespace audit.",
-    "Verified origin/main at 94a7182a, annotated v0.32.2 tag, and GitHub Release asset digest sha256:0aa6019f93965b8d510f171478da0e72c143eab6133715745515265806481aa0."
+    "Reviewed the committed helper and TextCanvasNode diff after automated verification.",
+    "Confirmed provisional composition values only update draft state, while composition end and blur share a deduplicated commit path.",
+    "Confirmed ResizeObserver publication returns while isComposingRef is true, preventing provisional text from changing node height.",
+    "Confirmed onFocus retains canvas-history-checkpoint and composing Escape is returned to the native IME before editor Escape handling.",
+    "Confirmed paste during composition is explicitly committed and synchronizes lastCommittedValueRef.",
+    "Confirmed focused tests, full canvas regression, TypeScript, ESLint and production build pass."
   ],
   "blocking_findings": [],
-  "non_blocking_findings": ["The foundation worktree is intentionally dirty and was not modified.", "Tauri emits existing Turbopack deprecation/production-source-map warnings; they did not affect build success."],
-  "suggested_tests": ["Open the installed 0.32.2 app and perform one normal workspace startup smoke check."],
-  "risk_notes": ["No force push, live database, credentials, user documents or foundation worktree content was touched."]
+  "non_blocking_findings": [
+    "Node test execution emits existing MODULE_TYPELESS_PACKAGE_JSON warnings for TypeScript imports.",
+    "Next build emits existing Turbopack deprecation and production-source-map advisory warnings."
+  ],
+  "suggested_tests": ["Use a Windows Chinese IME to type, select a candidate, press Escape once during composition, then blur the text canvas node."],
+  "risk_notes": ["The change is isolated to text canvas nodes and adds no persistence or schema migration."]
 }

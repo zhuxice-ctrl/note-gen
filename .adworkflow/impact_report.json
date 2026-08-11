@@ -1,21 +1,51 @@
 {
   "schema": "ADworkflo.impact_report.v1",
-  "task_id": "zeroxb-release-main-consolidation-0.32.2-2026-08-02",
+  "task_id": "canvas-text-ime-composition-2026-08-10",
   "status": "passed",
-  "baseline_revision": "ec72557b503240796a859d23b172d87cdab20aee",
-  "current_revision": "main:6951ffe7 plus release evidence",
-  "declared_files": ["src-tauri/tauri.conf.json", ".adworkflow/*.json", "docs/superpowers/plans/2026-08-02-release-main-consolidation-0.32.2.md", "main merge commits"],
-  "changed_files": ["src-tauri/tauri.conf.json", ".adworkflow/task_spec.json", ".adworkflow/context_manifest.json", ".adworkflow/context_preflight.json", ".adworkflow/impact_report.json", ".adworkflow/worker_state.json", ".adworkflow/verification_result.json", ".adworkflow/review_findings.json", "docs/superpowers/plans/2026-08-02-release-main-consolidation-0.32.2.md", "main merge commits c422515f, da669cff, 6951ffe7"],
+  "baseline_revision": "a9194953c9563b433f8eff51064fab7e66d06303",
+  "current_revision": "main:115a4ec0",
+  "declared_files": [
+    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
+    "src/lib/canvas/text-node-composition.ts",
+    "scripts/tests/canvas-text-node-composition.test.mjs",
+    "scripts/tests/canvas-text-node-sizing.test.mjs"
+  ],
+  "changed_files": [
+    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
+    "src/lib/canvas/text-node-composition.ts",
+    "scripts/tests/canvas-text-node-composition.test.mjs",
+    "scripts/tests/canvas-text-node-sizing.test.mjs"
+  ],
   "unexpected_impact": [],
-  "symbol_delta": {"added": [], "removed": []},
-  "edge_delta": {"calls": {"added": [], "removed": []}, "imports": {"added": [], "removed": []}},
-  "production_critical_edges": ["tauri.conf version -> NSIS artifact", "NSIS artifact -> F:/zeroxBApp/zeroxb.exe", "main -> origin/main and v0.32.2"],
-  "test_critical_edges": ["Canvas full suite", "TypeScript", "Next production build", "Rust locked check", "installer SHA-256 and exit code"],
+  "symbol_delta": {
+    "added": ["shouldCommitTextNodeValue"],
+    "removed": ["TextCanvasNode textarea placeholder"]
+  },
+  "edge_delta": {
+    "calls": {
+      "added": ["TextCanvasNode -> shouldCommitTextNodeValue", "TextCanvasNode ResizeObserver publish -> isComposingRef guard"],
+      "removed": ["TextCanvasNode onChange -> unconditional updateNodeData"]
+    },
+    "imports": {
+      "added": ["canvas-nodes.tsx -> text-node-composition.ts"],
+      "removed": []
+    }
+  },
+  "production_critical_edges": [
+    "textarea composition events -> local draft -> one deduplicated React Flow node update",
+    "ResizeObserver publish -> composition guard -> canvas-text-node-measure",
+    "Escape while composing -> native IME cancellation before node exits editing"
+  ],
+  "test_critical_edges": [
+    "IME composition commit helper tests",
+    "TextCanvasNode source contract tests",
+    "Canvas full regression suite",
+    "TypeScript, ESLint and production build"
+  ],
   "propagation_truncated": false,
   "notes": [
-    "The only product-source edit is the release version from 0.32.1 to 0.32.2.",
-    "Divergent origin/dev and two origin feature histories were retained by explicit ours-strategy merges, preserving locally verified code as the authority.",
-    "The dirty F:/huabu-worktrees/foundation worktree, live data and credentials were not changed.",
-    "Installer SHA-256: 0AA6019F93965B8D510F171478DA0E72C143EAB6133715745515265806481AA0; installed release binary SHA-256: 660C51FE4E4EE67E1FB41BD15DE4C8EDA69ED70FC7BD26344E801C7A6D1D0820."
+    "No other canvas node type, manual text resize rule, persistence schema, live database, credential or user content was changed.",
+    "A pnpm preflight command generated an untracked pnpm-workspace.yaml file; it was removed and was not committed.",
+    "The new test file is intentionally force-added because the repository ignores new *.test.* files by default."
   ]
 }
