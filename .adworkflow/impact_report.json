@@ -1,51 +1,16 @@
 {
   "schema": "ADworkflo.impact_report.v1",
-  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "task_id": "canvas-text-height-overflow-2026-08-11",
   "status": "passed",
-  "baseline_revision": "a9194953c9563b433f8eff51064fab7e66d06303",
-  "current_revision": "main:115a4ec0",
-  "declared_files": [
-    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/lib/canvas/text-node-composition.ts",
-    "scripts/tests/canvas-text-node-composition.test.mjs",
-    "scripts/tests/canvas-text-node-sizing.test.mjs"
-  ],
-  "changed_files": [
-    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/lib/canvas/text-node-composition.ts",
-    "scripts/tests/canvas-text-node-composition.test.mjs",
-    "scripts/tests/canvas-text-node-sizing.test.mjs"
-  ],
+  "baseline_revision": "fba6e8bab74aceeb80c1c45505b63a976ebcfd91",
+  "current_revision": "main:0419cda210c669606c55a5ed3d6426f41092f733",
+  "declared_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs"],
+  "changed_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs"],
   "unexpected_impact": [],
-  "symbol_delta": {
-    "added": ["shouldCommitTextNodeValue"],
-    "removed": ["TextCanvasNode textarea placeholder"]
-  },
-  "edge_delta": {
-    "calls": {
-      "added": ["TextCanvasNode -> shouldCommitTextNodeValue", "TextCanvasNode ResizeObserver publish -> isComposingRef guard"],
-      "removed": ["TextCanvasNode onChange -> unconditional updateNodeData"]
-    },
-    "imports": {
-      "added": ["canvas-nodes.tsx -> text-node-composition.ts"],
-      "removed": []
-    }
-  },
-  "production_critical_edges": [
-    "textarea composition events -> local draft -> one deduplicated React Flow node update",
-    "ResizeObserver publish -> composition guard -> canvas-text-node-measure",
-    "Escape while composing -> native IME cancellation before node exits editing"
-  ],
-  "test_critical_edges": [
-    "IME composition commit helper tests",
-    "TextCanvasNode source contract tests",
-    "Canvas full regression suite",
-    "TypeScript, ESLint and production build"
-  ],
+  "symbol_delta": {"added": ["TextCanvasNode publish overflow guard"], "removed": []},
+  "edge_delta": {"calls": {"added": ["publish -> scrollHeight > clientHeight guard"], "removed": ["publish for empty and fitting textarea content"]}, "imports": {"added": [], "removed": []}},
+  "production_critical_edges": ["textarea overflow -> text node height publish", "IME composition -> measurement guard"],
+  "test_critical_edges": ["canvas text-node sizing test", "canvas IME composition test", "complete canvas suite", "TypeScript and ESLint"],
   "propagation_truncated": false,
-  "notes": [
-    "No other canvas node type, manual text resize rule, persistence schema, live database, credential or user content was changed.",
-    "A pnpm preflight command generated an untracked pnpm-workspace.yaml file; it was removed and was not committed.",
-    "The new test file is intentionally force-added because the repository ignores new *.test.* files by default."
-  ]
+  "notes": ["The fix neither changes manual resize behavior nor shrinks nodes.", "The installed desktop application has not yet been repackaged with this follow-up fix."]
 }

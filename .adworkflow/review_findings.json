@@ -1,22 +1,17 @@
 {
   "schema": "ADworkflo.review_findings.v1",
-  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "task_id": "canvas-text-height-overflow-2026-08-11",
   "status": "approved",
   "reviewer": "post-implementation read-only review",
-  "source_revision": "main:115a4ec0",
+  "source_revision": "main:0419cda210c669606c55a5ed3d6426f41092f733",
   "review_basis": [
-    "Reviewed the committed helper and TextCanvasNode diff after automated verification.",
-    "Confirmed provisional composition values only update draft state, while composition end and blur share a deduplicated commit path.",
-    "Confirmed ResizeObserver publication returns while isComposingRef is true, preventing provisional text from changing node height.",
-    "Confirmed onFocus retains canvas-history-checkpoint and composing Escape is returned to the native IME before editor Escape handling.",
-    "Confirmed paste during composition is explicitly committed and synchronizes lastCommittedValueRef.",
-    "Confirmed focused tests, full canvas regression, TypeScript, ESLint and production build pass."
+    "Reviewed the one-line production change and its focused renderer contract test.",
+    "Confirmed composition returns before the overflow guard.",
+    "Confirmed scrollHeight is used only when it exceeds clientHeight, breaking the self-growth feedback loop while retaining overflow growth.",
+    "Confirmed 304 canvas tests, TypeScript and ESLint pass."
   ],
   "blocking_findings": [],
-  "non_blocking_findings": [
-    "Node test execution emits existing MODULE_TYPELESS_PACKAGE_JSON warnings for TypeScript imports.",
-    "Next build emits existing Turbopack deprecation and production-source-map advisory warnings."
-  ],
-  "suggested_tests": ["Use a Windows Chinese IME to type, select a candidate, press Escape once during composition, then blur the text canvas node."],
-  "risk_notes": ["The change is isolated to text canvas nodes and adds no persistence or schema migration."]
+  "non_blocking_findings": ["Node test execution emits existing MODULE_TYPELESS_PACKAGE_JSON warnings for TypeScript imports."],
+  "suggested_tests": ["Create an empty text node, enter a short line, then enter enough text to wrap in the desktop canvas."],
+  "risk_notes": ["No persistence or manual-resize behavior changed."]
 }

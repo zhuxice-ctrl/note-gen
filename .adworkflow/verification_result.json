@@ -1,24 +1,21 @@
 {
   "schema": "ADworkflo.verification_result.v1",
-  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "task_id": "canvas-text-height-overflow-2026-08-11",
   "status": "passed",
-  "source_revision": "main:115a4ec0",
+  "source_revision": "main:0419cda210c669606c55a5ed3d6426f41092f733",
   "commands": [
-    {"command": "node --experimental-strip-types --test scripts/tests/canvas-text-node-composition.test.mjs scripts/tests/canvas-text-node-sizing.test.mjs", "status": "passed", "summary": "9 tests passed, including IME composition, duplicate commit, placeholder removal and measurement guard assertions.", "exit_code": 0},
+    {"command": "node --experimental-strip-types --test scripts/tests/canvas-text-node-sizing.test.mjs scripts/tests/canvas-text-node-composition.test.mjs", "status": "passed", "summary": "9 focused tests passed.", "exit_code": 0},
     {"command": "node node_modules/typescript/bin/tsc --noEmit", "status": "passed", "summary": "No TypeScript diagnostics.", "exit_code": 0},
-    {"command": "node node_modules/eslint/bin/eslint.js src/app/core/main/canvas/nodes/canvas-nodes.tsx src/lib/canvas/text-node-composition.ts", "status": "passed", "summary": "No lint diagnostics in changed production files.", "exit_code": 0},
-    {"command": "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "status": "passed", "summary": "Complete canvas regression suite passed.", "exit_code": 0},
-    {"command": "node node_modules/next/dist/bin/next build --turbopack && node scripts/prune-production-source-maps.mjs", "status": "passed", "summary": "Production frontend build and source-map pruning completed. Existing Turbopack advisory warnings did not affect success.", "exit_code": 0},
-    {"command": "git diff --check", "status": "passed", "summary": "No whitespace errors before commits.", "exit_code": 0}
+    {"command": "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "status": "passed", "summary": "304 canvas tests passed.", "exit_code": 0},
+    {"command": "node node_modules/eslint/bin/eslint.js src/app/core/main/canvas/nodes/canvas-nodes.tsx", "status": "passed", "summary": "No lint diagnostics.", "exit_code": 0},
+    {"command": "git diff --check", "status": "passed", "summary": "No whitespace errors.", "exit_code": 0}
   ],
   "acceptance_criteria_coverage": [
-    {"criterion": "Empty text nodes do not render the placeholder.", "status": "passed", "evidence": ["TextCanvasNode contract test", "source diff"]},
-    {"criterion": "Chinese IME composition does not duplicate confirmed text.", "status": "passed", "evidence": ["shouldCommitTextNodeValue tests", "lastCommittedValueRef review"]},
-    {"criterion": "Provisional IME text does not affect node height.", "status": "passed", "evidence": ["ResizeObserver publish guard", "sizing contract test"]},
-    {"criterion": "Normal editing and regression checks remain healthy.", "status": "passed", "evidence": ["focused tests", "full canvas suite", "TypeScript", "ESLint", "production build"]}
+    {"criterion": "Empty and fitting text nodes do not increase height.", "status": "passed", "evidence": ["scrollHeight <= clientHeight guard", "renderer contract test"]},
+    {"criterion": "Overflowing text and IME behavior retain automatic safeguards.", "status": "passed", "evidence": ["existing resolveTextNodeHeight path", "composition and full canvas tests"]}
   ],
-  "passed": ["All implemented automated quality gates."],
+  "passed": ["All automated quality gates."],
   "failed": [],
-  "not_run_reason": "The package does not define pnpm typecheck or pnpm lint:check scripts; equivalent direct repository commands were run. pnpm preflight itself is blocked by unapproved dependency build scripts.",
-  "residual_risk": ["Run a normal manual Chinese IME smoke test in the desktop application to cover browser and OS-specific event ordering."]
+  "not_run_reason": null,
+  "residual_risk": ["Installed desktop binary needs a new package to include this source change."]
 }
