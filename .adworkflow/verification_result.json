@@ -1,22 +1,17 @@
 {
   "schema": "ADworkflo.verification_result.v1",
-  "task_id": "canvas-node-interaction-and-hud-2026-08-11",
+  "task_id": "canvas-viewport-gesture-recovery-2026-08-11",
   "status": "passed",
-  "source_revision": "main:9ebe4d03c71b7c9e0f5ecfcf5c8fca7a0230e4c4",
+  "source_revision": "main:9b16cb068efc27cfa54b0242ab0cb3469b2d150c",
   "commands": [
-    {"command": "node --experimental-strip-types --test scripts/tests/canvas-content-ingest.test.mjs scripts/tests/canvas-editor-contract.test.mjs scripts/tests/canvas-chat-hud-policy.test.mjs scripts/tests/canvas-viewport-sizing.test.mjs", "status": "passed", "summary": "33 focused tests passed.", "exit_code": 0},
-    {"command": "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "status": "passed", "summary": "305 canvas tests passed.", "exit_code": 0},
+    {"command": "node --experimental-strip-types --test scripts/tests/canvas-editor-contract.test.mjs", "status": "passed", "summary": "10 focused editor tests passed.", "exit_code": 0},
+    {"command": "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "status": "passed", "summary": "306 canvas tests passed.", "exit_code": 0},
     {"command": "node node_modules/typescript/bin/tsc --noEmit", "status": "passed", "summary": "No TypeScript diagnostics.", "exit_code": 0},
-    {"command": "node node_modules/eslint/bin/eslint.js <changed production files>", "status": "passed", "summary": "No lint diagnostics.", "exit_code": 0},
-    {"command": "git diff --check", "status": "passed", "summary": "No whitespace errors.", "exit_code": 0}
+    {"command": "node node_modules/eslint/bin/eslint.js src/app/core/main/canvas/canvas-editor.tsx", "status": "passed", "summary": "No lint diagnostics.", "exit_code": 0}
   ],
-  "acceptance_criteria_coverage": [
-    {"criterion": "Resizable edges and corners stay above node content.", "status": "passed", "evidence": ["NodeResizer nodrag/nowheel/z-20 contract"]},
-    {"criterion": "New text uses 18px screen intent and large text does not overlap.", "status": "passed", "evidence": ["18px conversion test", "proportional line-height contract"]},
-    {"criterion": "AI HUD collapses to a clickable bottom line without losing drafts.", "status": "passed", "evidence": ["HUD bottom-line test", "existing draft-preservation test"]}
-  ],
+  "acceptance_criteria_coverage": [{"criterion": "Fit view does not prevent later zoom or tool-aware panning.", "status": "passed", "evidence": ["explicit React Flow props", "editor contract test", "full canvas suite"]}],
   "passed": ["All automated quality gates."],
   "failed": [],
   "not_run_reason": null,
-  "residual_risk": ["Manual desktop hit-zone verification is recommended."]
+  "residual_risk": ["Verify native desktop wheel event handling manually."]
 }
