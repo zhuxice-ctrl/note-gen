@@ -282,21 +282,24 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
       )}
     >
       <NodeResizer
-        isVisible={selected}
-        minWidth={1}
-        minHeight={1}
-        color="#66D9FF"
+      isVisible={selected}
+      minWidth={1}
+      minHeight={1}
+      color="#66D9FF"
+      handleClassName="nodrag nowheel z-20"
+      lineClassName="nodrag nowheel z-20"
       />
       <ConnectionHandles />
       <textarea
         ref={textareaRef}
         readOnly={!editing}
         className={cn(
-          'size-full resize-none bg-transparent text-left leading-6 text-inherit outline-none',
+          'size-full resize-none bg-transparent text-left text-inherit outline-none',
           editing ? 'nodrag nowheel' : 'pointer-events-none',
         )}
         style={{
           fontSize: data.fontSize,
+          lineHeight: 1.45,
           overflowWrap: 'anywhere',
           wordBreak: 'break-word',
           overflow: 'hidden',

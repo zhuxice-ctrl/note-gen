@@ -33,7 +33,7 @@ test('AI sizing prefers target and otherwise uses deterministic nearby same-type
     height: 177,
   })
   assert.equal(resolveAiNodeContentScale({ requestedType: 'text', targetNode: target, nearbySameType: nearby }), 1.25)
-  assert.equal(resolveAiNodeFontSize({ requestedType: 'text', targetNode: target, nearbySameType: nearby }), 15)
+  assert.equal(resolveAiNodeFontSize({ requestedType: 'text', targetNode: target, nearbySameType: nearby }), 18)
   assert.deepEqual(resolveAiNodeSize({ requestedType: 'text', nearbySameType: nearby }), {
     width: 400,
     height: 200,
@@ -127,7 +127,7 @@ test('AI add-node operations inherit target geometry without consulting a viewpo
   assert.equal(created.width, 360)
   assert.equal(created.height, 180)
   assert.equal(created.data.contentScale, 1.4)
-  assert.equal(created.data.fontSize, 15)
+  assert.equal(created.data.fontSize, 18)
 })
 
 test('AI operation adapter forwards one valid requested dimension without discarding it', () => {

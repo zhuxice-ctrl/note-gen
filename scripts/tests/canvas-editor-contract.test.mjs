@@ -26,6 +26,9 @@ test('text nodes use double-click edit mode and escape returns to dragging', () 
   assert.match(nodesSource, /readOnly=\{!editing\}/)
   assert.match(nodesSource, /editing \? 'nodrag nowheel' : 'pointer-events-none'/)
   assert.match(nodesSource, /event\.key !== 'Escape'/)
+  assert.match(nodesSource, /handleClassName="nodrag nowheel z-20"/)
+  assert.match(nodesSource, /lineClassName="nodrag nowheel z-20"/)
+  assert.match(nodesSource, /lineHeight: 1\.45/)
 })
 
 test('relationship preview and saved edges use editable curved paths', () => {

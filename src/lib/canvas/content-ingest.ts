@@ -17,7 +17,7 @@ import {
 import { stackIngestDrafts, type PositionedCanvasDraft } from './placement-policy.ts'
 import { chooseExternalText } from './external-text.ts'
 
-const DEFAULT_SCREEN_FONT_SIZE = 15
+const DEFAULT_SCREEN_FONT_SIZE = 18
 const MIN_CONTENT_SCALE = 0.1667
 const MAX_CONTENT_SCALE = 10
 const CANVAS_ASSET_DIRECTORY = '画布资源'

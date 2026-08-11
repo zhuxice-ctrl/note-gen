@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFile } from 'node:fs/promises'
 
 const moduleUrl = new URL('../../src/stores/chat-hud.ts', import.meta.url)
 
@@ -99,4 +100,12 @@ test('collapsing the composer preserves an existing draft and closes transient H
   assert.equal(state.historyOpen, false)
   assert.deepEqual(state.drafts[key], draft)
   clearChatHudDraft(key)
+})
+
+test('collapsed canvas HUD is a bottom line that expands directly on click', async () => {
+  const source = await readFile(new URL('../../src/app/core/main/chat/canvas-chat-hud.tsx', import.meta.url), 'utf8')
+  assert.match(source, /aria-label="展开 AI 输入框"/)
+  assert.match(source, /setChatHudComposerCollapsed\(false\)/)
+  assert.match(source, /h-5 w-full cursor-pointer items-end/)
+  assert.match(source, /h-px w-full bg-border\/90/)
 })

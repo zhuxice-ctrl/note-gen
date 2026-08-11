@@ -1,0 +1,11 @@
+{
+  "schema": "ADworkflo.task_spec.v2",
+  "configured": true,
+  "task_id": "canvas-node-interaction-and-hud-2026-08-11",
+  "module": "canvas-node-and-hud",
+  "goal": "Fix text node resize affordances, typography and AI HUD collapse behavior.",
+  "depends_on": ["canvas-text-ime-composition-2026-08-10", "canvas-text-height-overflow-2026-08-11"],
+  "acceptance_criteria": ["Directional resize controls work.", "18px screen font target persists once.", "Line-height follows font size.", "AI HUD collapses to and restores from a bottom line."],
+  "verification": ["node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "node node_modules/typescript/bin/tsc --noEmit"],
+  "risk_level": "medium"
+}

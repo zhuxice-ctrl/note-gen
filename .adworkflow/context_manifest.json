@@ -1,28 +1,18 @@
 {
   "schema": "ADworkflo.context_manifest.v1",
-  "task_id": "canvas-text-height-overflow-2026-08-11",
+  "task_id": "canvas-node-interaction-and-hud-2026-08-11",
   "context_level": "L2-semantic-codegraph",
-  "read_first": [
-    ".adworkflow/task_spec.json",
-    ".adworkflow/artifacts/canvas-text-height-overflow-2026-08-11/requirements.md",
-    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/lib/canvas/text-node-sizing.ts",
-    "scripts/tests/canvas-text-node-sizing.test.mjs"
-  ],
-  "relevant_symbols": ["TextCanvasNode", "publish", "ResizeObserver", "resolveTextNodeHeight"],
-  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx"],
-  "likely_tests": [
-    "node --experimental-strip-types --test scripts/tests/canvas-text-node-sizing.test.mjs",
-    "node --experimental-strip-types --test scripts/tests/canvas-text-node-composition.test.mjs",
-    "node node_modules/typescript/bin/tsc --noEmit"
-  ],
-  "do_not_touch": ["live note.db", "credentials", "manual text-node resize rules", "other canvas node types"],
+  "read_first": [".adworkflow/task_spec.json", ".adworkflow/artifacts/canvas-node-interaction-and-hud-2026-08-11/requirements.md", "src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/lib/canvas/content-ingest.ts", "src/app/core/main/canvas/canvas-editor.tsx", "src/app/core/main/chat"],
+  "relevant_symbols": ["TextCanvasNode", "NodeResizer", "screenDistanceToCanvas", "CanvasChatHud"],
+  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/app/core/main/canvas/canvas-workspace.tsx"],
+  "likely_tests": ["node --experimental-strip-types --test scripts/tests/canvas-viewport-sizing.test.mjs", "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "node node_modules/typescript/bin/tsc --noEmit"],
+  "do_not_touch": ["live note.db", "credentials", "other node persistence data"],
   "open_questions": [],
-  "graph_revision": "manual-canvas-text-height-overflow-2026-08-11",
-  "context_confidence": 0.92,
+  "graph_revision": "manual-canvas-node-interaction-and-hud-2026-08-11",
+  "context_confidence": 0.84,
   "preflight_status": "accepted",
   "semantic_slice": ".adworkflow/semantic_slice.json",
   "context_preflight": ".adworkflow/context_preflight.json",
-  "predicted_impact_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs", ".adworkflow/*.json"],
-  "fallback_reason": "prepare_context.py is unavailable; manual L2 preflight is restricted to the text-node measurement loop."
+  "predicted_impact_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/lib/canvas/content-ingest.ts", "src/app/core/main/canvas/canvas-editor.tsx", "src/app/core/main/chat/*.tsx", "scripts/tests/canvas-*.test.mjs", ".adworkflow/*.json"],
+  "fallback_reason": "prepare_context.py is unavailable; manual L2 preflight covers the confirmed renderer, viewport and HUD paths."
 }

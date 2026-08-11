@@ -80,7 +80,8 @@ test('ingest drafts materialize screen intent through one captured viewport', ()
     width: draft.screenSize.width * 2,
     height: draft.screenSize.height * 2,
   })
-  assert.equal(materialized.fontSize, 30)
+  assert.equal(materialized.fontSize, 36)
+  assert.equal(screenFontSizeForCanvasFont(materialized.fontSize, snapshot), 18)
   assert.equal(materialized.contentScale, 2)
 })
 

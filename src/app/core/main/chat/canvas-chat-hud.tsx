@@ -65,7 +65,6 @@ export function CanvasChatHud() {
   const visibleCanvasHeight = useChatHudStore(state => state.visibleCanvasHeight)
   const temporarySessionId = useChatHudStore(state => state.temporarySessionId)
   const composerCollapsed = useChatHudStore(state => state.composerCollapsed)
-  const loading = useChatStore(state => state.loading)
   const conversationKey = useMemo(() => createChatHudDraftKey(
     currentConversationId,
     temporarySessionId,
@@ -117,21 +116,29 @@ export function CanvasChatHud() {
     <div
       ref={hostRef}
       data-canvas-chat-hud
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-3"
+      className={[
+        'pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center',
+        composerCollapsed ? 'px-0 pb-0' : 'px-3 pb-3',
+      ].join(' ')}
     >
       <section
-        className="pointer-events-auto flex w-full max-w-3xl flex-col"
+        className={[
+          'pointer-events-auto flex w-full flex-col',
+          composerCollapsed ? '' : 'max-w-3xl',
+        ].join(' ')}
         aria-label="画布对话"
         onWheel={stopHudWheelPropagation}
       >
         {composerCollapsed ? (
-          <div aria-label="展开 AI 输入框" className="contents">
-            <CanvasChatSummary
-              variant="compact"
-              statusLabel={loading ? 'AI 正在处理' : 'AI 已就绪'}
-              onExpand={() => setChatHudComposerCollapsed(false)}
-            />
-          </div>
+          <button
+            type="button"
+            aria-label="展开 AI 输入框"
+            onClick={() => setChatHudComposerCollapsed(false)}
+            className="flex h-5 w-full cursor-pointer items-end pb-1 focus-visible:outline-none"
+          >
+            <span aria-hidden="true" className="block h-px w-full bg-border/90 transition-[height,background-color] hover:h-0.5 hover:bg-primary focus-visible:h-0.5 focus-visible:bg-primary" />
+            <span className="sr-only">点击展开 AI 输入框</span>
+          </button>
         ) : (
           <>
             {expanded ? (

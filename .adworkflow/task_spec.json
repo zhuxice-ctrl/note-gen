@@ -1,35 +1,22 @@
 {
   "schema": "ADworkflo.task_spec.v2",
   "configured": true,
-  "task_id": "canvas-text-height-overflow-2026-08-11",
+  "task_id": "canvas-node-interaction-and-hud-2026-08-11",
   "task_type": "bugfix",
-  "goal": "Stop empty and short text canvas nodes from growing themselves while preserving automatic growth for genuinely overflowing text.",
-  "non_goals": [
-    "Do not change Chinese IME composition behavior.",
-    "Do not shrink nodes automatically or alter manual minimum-height rules.",
-    "Do not change non-text canvas nodes."
-  ],
+  "goal": "Restore directional text-node resizing, make 18px screen-sized text persist without overlap, and collapse the canvas AI HUD to a clickable bottom line.",
+  "non_goals": ["Do not dynamically rewrite existing font sizes after creation.", "Do not alter canvas persistence schemas.", "Do not add an AI floating button."],
   "acceptance_criteria": [
-    "Empty text nodes never publish a height increase merely because their textarea fills the current node height.",
-    "Short text that fits inside the current node does not increase its height.",
-    "Wrapped or overflowing text still publishes the height needed for its content.",
-    "IME composition continues to suppress provisional height publication.",
-    "Focused tests and TypeScript validation pass."
+    "Text-node edges and corners show directional resize affordances and resize rather than drag.",
+    "New text uses an 18px screen target converted once from the creation viewport; existing saved font sizes stay unchanged.",
+    "Large text has proportional line height and does not overlap after wrapping.",
+    "The full AI HUD collapses to a bottom line that restores it when clicked, preserving draft and conversation state.",
+    "Focused tests, full canvas tests, TypeScript and ESLint pass."
   ],
   "risk_level": "medium",
   "execution_mode": "solo",
   "allowed_actions": ["read", "edit", "test", "write_workflow_artifacts"],
-  "required_outputs": [
-    ".adworkflow/artifacts/canvas-text-height-overflow-2026-08-11/requirements.md",
-    ".adworkflow/task_specs/canvas-text-height-overflow-2026-08-11.json",
-    ".adworkflow/context_manifest.json",
-    ".adworkflow/context_preflight.json",
-    ".adworkflow/impact_report.json",
-    ".adworkflow/worker_state.json",
-    ".adworkflow/verification_result.json",
-    ".adworkflow/review_findings.json"
-  ],
-  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs"],
-  "context_sources": ["User-provided recording of self-growing empty text node", "existing text-node sizing tests"],
+  "required_outputs": [".adworkflow/artifacts/canvas-node-interaction-and-hud-2026-08-11/requirements.md", ".adworkflow/task_specs/canvas-node-interaction-and-hud-2026-08-11.json", ".adworkflow/context_manifest.json", ".adworkflow/context_preflight.json", ".adworkflow/impact_report.json", ".adworkflow/worker_state.json", ".adworkflow/verification_result.json", ".adworkflow/review_findings.json"],
+  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/lib/canvas/content-ingest.ts", "src/app/core/main/canvas/canvas-editor.tsx", "src/app/core/main/chat"],
+  "context_sources": ["user screenshots and confirmed interaction design", "existing canvas HUD and viewport-sizing tests"],
   "implementation_owner": "root"
 }

@@ -2204,7 +2204,7 @@ function CanvasEditorInner({ canvasId }: CanvasEditorProps) {
           backgroundColor: '#F2F1ED',
           textColor: '#202321',
           borderColor: '#D8D6CF',
-          fontSize: screenDistanceToCanvas(15, session.viewport),
+          fontSize: screenDistanceToCanvas(18, session.viewport),
           contentScale: contentScaleForZoom(session.viewport.zoom),
         },
       },
