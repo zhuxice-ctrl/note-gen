@@ -71,6 +71,13 @@ test('text nodes use exact drawn dimensions without the former minimum', () => {
   assert.doesNotMatch(editorSource, /width: Math\.max\(120, end\.x - position\.x\)/)
 })
 
+test('viewport gestures remain available after fit view and hand mode enables left-drag panning', () => {
+  assert.match(editorSource, /zoomOnScroll=\{!previewSnapshot\}/)
+  assert.match(editorSource, /zoomOnPinch=\{!previewSnapshot\}/)
+  assert.match(editorSource, /panOnDrag=\{!previewSnapshot && \(tool === 'hand' \? \[0, 1\] : \[1\]\)\}/)
+  assert.match(editorSource, /void fitView\(\{ padding: 0\.2, duration: 300 \}\)/)
+})
+
 test('runtime batch ingest materializes and stacks through its captured viewport', () => {
   assert.match(editorSource, /stackIngestDrafts\(materializedDrafts, capturedViewport\)/)
   assert.match(editorSource, /screenPointToCanvas\([^]*screenOrigin[^]*capturedViewport/)

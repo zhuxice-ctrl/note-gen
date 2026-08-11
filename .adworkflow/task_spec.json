@@ -1,22 +1,16 @@
 {
   "schema": "ADworkflo.task_spec.v2",
   "configured": true,
-  "task_id": "canvas-node-interaction-and-hud-2026-08-11",
+  "task_id": "canvas-viewport-gesture-recovery-2026-08-11",
   "task_type": "bugfix",
-  "goal": "Restore directional text-node resizing, make 18px screen-sized text persist without overlap, and collapse the canvas AI HUD to a clickable bottom line.",
-  "non_goals": ["Do not dynamically rewrite existing font sizes after creation.", "Do not alter canvas persistence schemas.", "Do not add an AI floating button."],
-  "acceptance_criteria": [
-    "Text-node edges and corners show directional resize affordances and resize rather than drag.",
-    "New text uses an 18px screen target converted once from the creation viewport; existing saved font sizes stay unchanged.",
-    "Large text has proportional line height and does not overlap after wrapping.",
-    "The full AI HUD collapses to a bottom line that restores it when clicked, preserving draft and conversation state.",
-    "Focused tests, full canvas tests, TypeScript and ESLint pass."
-  ],
+  "goal": "Keep canvas wheel zoom and drag panning usable after automatic fit view, with correct select and hand-tool behavior.",
+  "non_goals": ["Do not change stored viewport semantics.", "Do not alter node dragging or selection behavior in select mode.", "Do not change AI preview safety restrictions."],
+  "acceptance_criteria": ["Wheel zoom is explicitly enabled whenever the canvas is not in AI preview.", "Select mode retains right-button panning.", "Hand mode supports left- and right-button panning.", "Automatic fit view does not disable later manual viewport gestures.", "Focused tests, TypeScript and complete canvas tests pass."],
   "risk_level": "medium",
   "execution_mode": "solo",
   "allowed_actions": ["read", "edit", "test", "write_workflow_artifacts"],
-  "required_outputs": [".adworkflow/artifacts/canvas-node-interaction-and-hud-2026-08-11/requirements.md", ".adworkflow/task_specs/canvas-node-interaction-and-hud-2026-08-11.json", ".adworkflow/context_manifest.json", ".adworkflow/context_preflight.json", ".adworkflow/impact_report.json", ".adworkflow/worker_state.json", ".adworkflow/verification_result.json", ".adworkflow/review_findings.json"],
-  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/lib/canvas/content-ingest.ts", "src/app/core/main/canvas/canvas-editor.tsx", "src/app/core/main/chat"],
-  "context_sources": ["user screenshots and confirmed interaction design", "existing canvas HUD and viewport-sizing tests"],
+  "required_outputs": [".adworkflow/artifacts/canvas-viewport-gesture-recovery-2026-08-11/requirements.md", ".adworkflow/task_specs/canvas-viewport-gesture-recovery-2026-08-11.json", ".adworkflow/context_manifest.json", ".adworkflow/context_preflight.json", ".adworkflow/impact_report.json", ".adworkflow/worker_state.json", ".adworkflow/verification_result.json", ".adworkflow/review_findings.json"],
+  "entrypoints": ["src/app/core/main/canvas/canvas-editor.tsx", "scripts/tests/canvas-editor-contract.test.mjs"],
+  "context_sources": ["user report after automatic fit view", "React Flow viewport interaction contracts"],
   "implementation_owner": "root"
 }

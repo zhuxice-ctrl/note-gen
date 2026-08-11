@@ -3798,7 +3798,9 @@ function CanvasEditorInner({ canvasId }: CanvasEditorProps) {
         nodesDraggable={!previewSnapshot && tool === 'select'}
         nodesConnectable={!previewSnapshot && (tool === 'select' || tool === 'connector')}
         elementsSelectable={!previewSnapshot && tool === 'select'}
-        panOnDrag={[1]}
+        zoomOnScroll={!previewSnapshot}
+        zoomOnPinch={!previewSnapshot}
+        panOnDrag={!previewSnapshot && (tool === 'hand' ? [0, 1] : [1])}
         selectionOnDrag={true}
         selectionMode={SelectionMode.Partial}
         snapToGrid={document.settings.snapToGrid}
