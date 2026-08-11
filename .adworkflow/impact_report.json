@@ -1,16 +1,16 @@
 {
   "schema": "ADworkflo.impact_report.v1",
-  "task_id": "canvas-text-height-overflow-2026-08-11",
+  "task_id": "canvas-node-interaction-and-hud-2026-08-11",
   "status": "passed",
-  "baseline_revision": "fba6e8bab74aceeb80c1c45505b63a976ebcfd91",
-  "current_revision": "main:0419cda210c669606c55a5ed3d6426f41092f733",
-  "declared_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs"],
-  "changed_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs"],
+  "baseline_revision": "44db334b7c81466a3aa3a39556ddd78bfafa2669",
+  "current_revision": "main:9ebe4d03c71b7c9e0f5ecfcf5c8fca7a0230e4c4",
+  "declared_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/app/core/main/canvas/canvas-editor.tsx", "src/lib/canvas/content-ingest.ts", "src/app/core/main/chat/canvas-chat-hud.tsx", "scripts/tests/canvas-*.test.mjs"],
+  "changed_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "src/app/core/main/canvas/canvas-editor.tsx", "src/lib/canvas/content-ingest.ts", "src/app/core/main/chat/canvas-chat-hud.tsx", "scripts/tests/canvas-chat-hud-policy.test.mjs", "scripts/tests/canvas-content-ingest.test.mjs", "scripts/tests/canvas-creation-sizing.test.mjs", "scripts/tests/canvas-editor-contract.test.mjs"],
   "unexpected_impact": [],
-  "symbol_delta": {"added": ["TextCanvasNode publish overflow guard"], "removed": []},
-  "edge_delta": {"calls": {"added": ["publish -> scrollHeight > clientHeight guard"], "removed": ["publish for empty and fitting textarea content"]}, "imports": {"added": [], "removed": []}},
-  "production_critical_edges": ["textarea overflow -> text node height publish", "IME composition -> measurement guard"],
-  "test_critical_edges": ["canvas text-node sizing test", "canvas IME composition test", "complete canvas suite", "TypeScript and ESLint"],
+  "symbol_delta": {"added": ["TextCanvasNode resizer stacking classes", "CanvasChatHud bottom-line collapsed affordance"], "removed": ["CanvasChatSummary compact variant from collapsed HUD render"]},
+  "edge_delta": {"calls": {"added": ["bottom line click -> setChatHudComposerCollapsed(false)"], "removed": []}, "imports": {"added": [], "removed": []}},
+  "production_critical_edges": ["NodeResizer -> directional pointer events", "viewport zoom -> creation-time 18px canvas font", "chat composer collapse -> draft-preserving bottom line"],
+  "test_critical_edges": ["canvas node renderer contract", "ingest/creation font sizing", "HUD collapse policy", "complete canvas suite"],
   "propagation_truncated": false,
-  "notes": ["The fix neither changes manual resize behavior nor shrinks nodes.", "The installed desktop application has not yet been repackaged with this follow-up fix."]
+  "notes": ["Existing saved font sizes are not changed.", "The development desktop window hot-reloads this source change; the installed release has not been repackaged."]
 }
