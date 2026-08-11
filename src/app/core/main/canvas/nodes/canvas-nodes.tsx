@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import Image from 'next/image'
 import { Handle, NodeResizer, Position, useReactFlow, type Node, type NodeProps } from '@xyflow/react'
 import { CheckSquare2, ExternalLink, FileArchive, FileText, ImageIcon, Square } from 'lucide-react'
@@ -32,6 +32,7 @@ import {
   normalizeTextManualMinHeight,
   resolveTextNodeHeight,
 } from '@/lib/canvas/text-node-sizing'
+import { shouldCommitTextNodeValue } from '@/lib/canvas/text-node-composition'
 import { chooseExternalText, insertExternalText } from '@/lib/canvas/external-text'
 
 export type FlowCanvasNode = Node<CanvasNodeData, CanvasNodeType>
@@ -184,7 +185,29 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
   const { updateNodeData } = useReactFlow<FlowCanvasNode>()
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState(data.label || '')
+  const isComposingRef = useRef(false)
+  const cancelEditingRef = useRef(false)
+  const lastCommittedValueRef = useRef(data.label || '')
   const savedStyle = nodeStyle(data)
+
+  const commitLabel = useCallback((value: string) => {
+    if (!shouldCommitTextNodeValue({
+      value,
+      lastCommittedValue: lastCommittedValueRef.current,
+      isComposing: isComposingRef.current,
+    })) return
+    lastCommittedValueRef.current = value
+    updateNodeData(id, { label: value })
+  }, [id, updateNodeData])
+
+  // 非编辑态下保持草稿与外部 data.label 同步：撤销/重做、AI 写入、协同更新不打断输入。
+  useEffect(() => {
+    if (editing) return
+    const label = data.label || ''
+    setDraft(label)
+    lastCommittedValueRef.current = label
+  }, [data.label, editing])
 
   useEffect(() => {
     const focusNode = (nodeId: string) => {
@@ -200,6 +223,7 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
     const textarea = textareaRef.current
     if (!textarea) return
     const publish = () => {
+      if (isComposingRef.current) return
       const bounds = textarea.getBoundingClientRect()
       const measuredContentHeight = textarea.scrollHeight
       const nextHeight = resolveTextNodeHeight({
@@ -267,7 +291,7 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
         ref={textareaRef}
         readOnly={!editing}
         className={cn(
-          'size-full resize-none bg-transparent text-left leading-6 text-inherit outline-none placeholder:text-muted-foreground',
+          'size-full resize-none bg-transparent text-left leading-6 text-inherit outline-none',
           editing ? 'nodrag nowheel' : 'pointer-events-none',
         )}
         style={{
@@ -276,17 +300,44 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
           wordBreak: 'break-word',
           overflow: 'hidden',
         }}
-        value={data.label || ''}
-        placeholder="输入内容…"
-        onFocus={() => emitter.emit('canvas-history-checkpoint')}
-        onBlur={() => setEditing(false)}
+        value={editing ? draft : data.label || ''}
+        onCompositionStart={() => { isComposingRef.current = true }}
+        onCompositionEnd={event => {
+          isComposingRef.current = false
+          setDraft(event.currentTarget.value)
+          commitLabel(event.currentTarget.value)
+        }}
+        onFocus={() => {
+          emitter.emit('canvas-history-checkpoint')
+          cancelEditingRef.current = false
+          isComposingRef.current = false
+          const label = data.label || ''
+          setDraft(label)
+          lastCommittedValueRef.current = label
+        }}
+        onBlur={event => {
+          const cancelled = cancelEditingRef.current
+          cancelEditingRef.current = false
+          isComposingRef.current = false
+          if (!cancelled) commitLabel(event.currentTarget.value)
+          setEditing(false)
+        }}
         onKeyDown={event => {
+          if (event.nativeEvent.isComposing) return
           if (event.key !== 'Escape') return
           event.preventDefault()
+          cancelEditingRef.current = true
+          isComposingRef.current = false
+          const label = data.label || ''
+          setDraft(label)
+          lastCommittedValueRef.current = label
           setEditing(false)
           event.currentTarget.blur()
         }}
-        onChange={event => updateNodeData(id, { label: event.target.value })}
+        onChange={event => {
+          setDraft(event.target.value)
+          commitLabel(event.target.value)
+        }}
         onPaste={event => {
           const textarea = event.currentTarget
           const inserted = chooseExternalText({
@@ -301,7 +352,15 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
             textarea.selectionEnd,
             inserted,
           )
-          updateNodeData(id, { label: result.value })
+          setDraft(result.value)
+          if (isComposingRef.current) {
+            // 组合期间粘贴属于确定的插入，直接提交并清除组合状态，避免丢失。
+            isComposingRef.current = false
+            lastCommittedValueRef.current = result.value
+            updateNodeData(id, { label: result.value })
+          } else {
+            commitLabel(result.value)
+          }
           requestAnimationFrame(() => {
             textarea.focus()
             textarea.setSelectionRange(result.caret, result.caret)

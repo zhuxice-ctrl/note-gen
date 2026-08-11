@@ -55,4 +55,5 @@ test('renderer measures wrapped text and editor preserves drawn and manual minim
   assert.match(editor, /textManualMinHeight:\s*rect\.height/)
   assert.match(editor, /resolveTextResize/)
   assert.match(editor, /change\.resizing === false/)
+  assert.match(renderer, /if \(isComposingRef\.current\) return/)
 })
