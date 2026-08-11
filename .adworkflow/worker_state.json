@@ -6,7 +6,7 @@
   "done": ["Enabled wheel zoom and pinch zoom explicitly outside AI preview.", "Made panning tool-aware: hand supports left/right drag and select retains right drag.", "Passed 10 focused tests, 306 canvas tests, TypeScript, ESLint and whitespace checks."],
   "changed_files": ["src/app/core/main/canvas/canvas-editor.tsx", "scripts/tests/canvas-editor-contract.test.mjs"],
   "current_problem": null,
-  "next_action": "In the running development window, create a canvas, wait for full view, then use the wheel and hand tool.",
+  "next_action": "Run a normal installed-app smoke test for wheel zoom and hand-tool panning.",
   "must_keep_context": ["Preview snapshots must continue disabling interactive viewport gestures."],
   "discarded_context": [],
   "remaining_risks": ["Manual desktop verification remains useful for native wheel handling."],

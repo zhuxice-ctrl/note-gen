@@ -7,7 +7,8 @@
     {"command": "node --experimental-strip-types --test scripts/tests/canvas-editor-contract.test.mjs", "status": "passed", "summary": "10 focused editor tests passed.", "exit_code": 0},
     {"command": "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs", "status": "passed", "summary": "306 canvas tests passed.", "exit_code": 0},
     {"command": "node node_modules/typescript/bin/tsc --noEmit", "status": "passed", "summary": "No TypeScript diagnostics.", "exit_code": 0},
-    {"command": "node node_modules/eslint/bin/eslint.js src/app/core/main/canvas/canvas-editor.tsx", "status": "passed", "summary": "No lint diagnostics.", "exit_code": 0}
+    {"command": "node node_modules/eslint/bin/eslint.js src/app/core/main/canvas/canvas-editor.tsx", "status": "passed", "summary": "No lint diagnostics.", "exit_code": 0},
+    {"command": "NSIS package build and local update", "status": "passed", "summary": "The installer timestamp advanced and F:/zeroxBApp/zeroxb.exe SHA-256 matches the release binary: 0047A3AF07AF40C9F7B2F1F9030B2291B5049DC51B200B0B26192BABDB2B3951.", "exit_code": null}
   ],
   "acceptance_criteria_coverage": [{"criterion": "Fit view does not prevent later zoom or tool-aware panning.", "status": "passed", "evidence": ["explicit React Flow props", "editor contract test", "full canvas suite"]}],
   "passed": ["All automated quality gates."],
