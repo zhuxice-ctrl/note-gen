@@ -1,0 +1,18 @@
+{
+  "schema": "ADworkflo.task_spec.v2",
+  "configured": true,
+  "task_id": "canvas-text-height-overflow-2026-08-11",
+  "module": "canvas-text-node-sizing",
+  "goal": "Publish automatic text-node height only when text overflows the textarea's visible height.",
+  "depends_on": ["canvas-text-ime-composition-2026-08-10"],
+  "acceptance_criteria": [
+    "No height publish for scrollHeight less than or equal to clientHeight.",
+    "Height publish remains enabled for overflowing content when not composing.",
+    "Composition guard continues to take priority."
+  ],
+  "verification": [
+    "node --experimental-strip-types --test scripts/tests/canvas-text-node-sizing.test.mjs",
+    "node node_modules/typescript/bin/tsc --noEmit"
+  ],
+  "risk_level": "medium"
+}

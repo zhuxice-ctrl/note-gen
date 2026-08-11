@@ -1,47 +1,28 @@
 {
   "schema": "ADworkflo.context_manifest.v1",
-  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "task_id": "canvas-text-height-overflow-2026-08-11",
   "context_level": "L2-semantic-codegraph",
   "read_first": [
     ".adworkflow/task_spec.json",
-    "docs/superpowers/specs/2026-08-10-canvas-text-ime-design.md",
+    ".adworkflow/artifacts/canvas-text-height-overflow-2026-08-11/requirements.md",
     "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/app/core/main/canvas/canvas-editor.tsx",
     "src/lib/canvas/text-node-sizing.ts",
     "scripts/tests/canvas-text-node-sizing.test.mjs"
   ],
-  "relevant_symbols": [
-    "TextCanvasNode",
-    "canvas-text-node-measure",
-    "resolveTextNodeHeight",
-    "updateNodeData"
-  ],
-  "entrypoints": [
-    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/app/core/main/canvas/canvas-editor.tsx"
-  ],
+  "relevant_symbols": ["TextCanvasNode", "publish", "ResizeObserver", "resolveTextNodeHeight"],
+  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx"],
   "likely_tests": [
     "node --experimental-strip-types --test scripts/tests/canvas-text-node-sizing.test.mjs",
-    "node --experimental-strip-types --test scripts/tests/canvas-*.test.mjs",
+    "node --experimental-strip-types --test scripts/tests/canvas-text-node-composition.test.mjs",
     "node node_modules/typescript/bin/tsc --noEmit"
   ],
-  "do_not_touch": [
-    "live note.db",
-    "credentials",
-    "unrelated canvas node types",
-    "manual text-node resize rules"
-  ],
+  "do_not_touch": ["live note.db", "credentials", "manual text-node resize rules", "other canvas node types"],
   "open_questions": [],
-  "graph_revision": "manual-canvas-text-ime-2026-08-10",
-  "context_confidence": 0.9,
+  "graph_revision": "manual-canvas-text-height-overflow-2026-08-11",
+  "context_confidence": 0.92,
   "preflight_status": "accepted",
   "semantic_slice": ".adworkflow/semantic_slice.json",
   "context_preflight": ".adworkflow/context_preflight.json",
-  "predicted_impact_files": [
-    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/lib/canvas/text-node-composition.ts",
-    "scripts/tests/canvas-text-node-composition.test.mjs",
-    ".adworkflow/*.json"
-  ],
-  "fallback_reason": "prepare_context.py is unavailable; manual L2 preflight is scoped to the confirmed text-node IME fix."
+  "predicted_impact_files": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs", ".adworkflow/*.json"],
+  "fallback_reason": "prepare_context.py is unavailable; manual L2 preflight is restricted to the text-node measurement loop."
 }

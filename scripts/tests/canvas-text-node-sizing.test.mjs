@@ -56,4 +56,5 @@ test('renderer measures wrapped text and editor preserves drawn and manual minim
   assert.match(editor, /resolveTextResize/)
   assert.match(editor, /change\.resizing === false/)
   assert.match(renderer, /if \(isComposingRef\.current\) return/)
+  assert.match(renderer, /if \(textarea\.scrollHeight <= textarea\.clientHeight\) return/)
 })

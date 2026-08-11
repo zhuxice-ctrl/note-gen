@@ -1,29 +1,16 @@
 {
   "schema": "ADworkflo.context_preflight.v1",
-  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "task_id": "canvas-text-height-overflow-2026-08-11",
   "status": "accepted",
-  "graph_revision": "manual-canvas-text-ime-2026-08-10",
-  "slice_revision": "manual-l2-canvas-text-ime-2026-08-10",
-  "confidence": 0.9,
+  "graph_revision": "manual-canvas-text-height-overflow-2026-08-11",
+  "slice_revision": "manual-l2-canvas-text-height-overflow-2026-08-11",
+  "confidence": 0.92,
   "confidence_threshold": 0.8,
-  "freshness": {
-    "fresh": true,
-    "changed": [".adworkflow/task_spec.json", "docs/superpowers/specs/2026-08-10-canvas-text-ime-design.md"],
-    "missing": ["prepare_context.py"],
-    "added": [],
-    "config_changed": true
-  },
+  "freshness": {"fresh": true, "changed": ["TextCanvasNode measurement behavior"], "missing": ["prepare_context.py"], "added": [], "config_changed": true},
   "provider_capabilities": [],
-  "missing_capabilities": {
-    "semantic-codegraph": "A codegraph provider is unavailable; the text-node component, height event consumer, sizing helper, and focused tests are read directly.",
-    "prepare_context.py": "Executable is not installed or discoverable."
-  },
+  "missing_capabilities": {"semantic-codegraph": "No provider is available; the renderer, sizing helper and focused tests are read directly.", "prepare_context.py": "Executable is not installed or discoverable."},
   "invalid_reasons": [],
-  "expansion_reasons": ["IME composition crosses the text-node component, React Flow node updates, ResizeObserver measurement, and pure sizing helpers."],
-  "required_actions": [
-    "Keep IME provisional values local until composition end.",
-    "Guard every text-node height publish while composition is active.",
-    "Run an independent review and post-edit impact analysis before completion."
-  ],
+  "expansion_reasons": ["The resize feedback loop spans textarea layout, ResizeObserver and node height updates."],
+  "required_actions": ["Require actual overflow before publishing height.", "Keep the composition guard ahead of measurement.", "Run independent review and a post-edit impact report."],
   "critical_unresolved_edges": []
 }

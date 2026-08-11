@@ -1,28 +1,27 @@
 {
   "schema": "ADworkflo.task_spec.v2",
   "configured": true,
-  "task_id": "canvas-text-ime-composition-2026-08-10",
+  "task_id": "canvas-text-height-overflow-2026-08-11",
   "task_type": "bugfix",
-  "goal": "Remove the text-node placeholder and make text-node editing safe for Chinese IME composition, preventing duplicate input and provisional composition text from affecting node height.",
+  "goal": "Stop empty and short text canvas nodes from growing themselves while preserving automatic growth for genuinely overflowing text.",
   "non_goals": [
-    "Do not change the interaction or content model of other canvas node types.",
-    "Do not redesign canvas node styling, dimensions, history, or paste behavior.",
-    "Do not persist IME provisional text before the user confirms a candidate."
+    "Do not change Chinese IME composition behavior.",
+    "Do not shrink nodes automatically or alter manual minimum-height rules.",
+    "Do not change non-text canvas nodes."
   ],
   "acceptance_criteria": [
-    "Empty text canvas nodes do not render the placeholder text '输入内容…'.",
-    "Chinese IME candidate composition does not duplicate confirmed text in a text canvas node.",
-    "The node height is not measured from provisional IME composition text and is updated once from the final committed text.",
-    "Normal Latin typing, paste, blur, and Escape-to-exit editing continue to work.",
-    "Focused automated tests and TypeScript validation pass."
+    "Empty text nodes never publish a height increase merely because their textarea fills the current node height.",
+    "Short text that fits inside the current node does not increase its height.",
+    "Wrapped or overflowing text still publishes the height needed for its content.",
+    "IME composition continues to suppress provisional height publication.",
+    "Focused tests and TypeScript validation pass."
   ],
   "risk_level": "medium",
   "execution_mode": "solo",
   "allowed_actions": ["read", "edit", "test", "write_workflow_artifacts"],
   "required_outputs": [
-    "docs/superpowers/specs/2026-08-10-canvas-text-ime-design.md",
-    ".adworkflow/artifacts/canvas-text-ime-composition-2026-08-10/requirements.md",
-    ".adworkflow/task_specs/canvas-text-ime-composition-2026-08-10.json",
+    ".adworkflow/artifacts/canvas-text-height-overflow-2026-08-11/requirements.md",
+    ".adworkflow/task_specs/canvas-text-height-overflow-2026-08-11.json",
     ".adworkflow/context_manifest.json",
     ".adworkflow/context_preflight.json",
     ".adworkflow/impact_report.json",
@@ -30,15 +29,7 @@
     ".adworkflow/verification_result.json",
     ".adworkflow/review_findings.json"
   ],
-  "entrypoints": [
-    "src/app/core/main/canvas/nodes/canvas-nodes.tsx",
-    "src/app/core/main/canvas/canvas-editor.tsx",
-    "src/lib/canvas/text-node-sizing.ts"
-  ],
-  "context_sources": [
-    "User-provided recording of the text canvas node",
-    "docs/superpowers/specs/2026-08-10-canvas-text-ime-design.md",
-    "existing text-node sizing tests"
-  ],
+  "entrypoints": ["src/app/core/main/canvas/nodes/canvas-nodes.tsx", "scripts/tests/canvas-text-node-sizing.test.mjs"],
+  "context_sources": ["User-provided recording of self-growing empty text node", "existing text-node sizing tests"],
   "implementation_owner": "root"
 }

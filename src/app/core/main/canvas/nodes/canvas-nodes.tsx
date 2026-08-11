@@ -224,6 +224,7 @@ export const TextCanvasNode = memo(function TextCanvasNode({ id, data, selected 
     if (!textarea) return
     const publish = () => {
       if (isComposingRef.current) return
+      if (textarea.scrollHeight <= textarea.clientHeight) return
       const bounds = textarea.getBoundingClientRect()
       const measuredContentHeight = textarea.scrollHeight
       const nextHeight = resolveTextNodeHeight({
