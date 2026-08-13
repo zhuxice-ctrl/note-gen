@@ -14,5 +14,6 @@
   "passed": ["All automated quality gates."],
   "failed": [],
   "not_run_reason": null,
-  "residual_risk": ["Verify native desktop wheel event handling manually."]
+  "residual_risk": ["Verify native desktop wheel event handling manually.", "pnpm install preflight is blocked by local ignored-build approval policy; no lockfile or source changes resulted.", "Disk audit found large local-only build/dependency directories excluded from Git: src-tauri (~16.18 GB), node_modules (~896 MB), .next (~35 MB), out (~18 MB)."],
+  "repository_safety": {"status": "passed", "commit": "50ae7ad0", "remote": "origin/main", "working_tree_clean": true, "known_credential_patterns_in_tracked_files": false, "local_override_excluded": ".codex/*"}
 }
