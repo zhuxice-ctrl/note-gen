@@ -1,55 +1,28 @@
-<div align="center">
-  <h1>zeroxB</h1>
-  <p><strong>面向 Windows 的本地优先 AI 画布与笔记工作台</strong></p>
-  <p>
-    <img alt="Windows" src="https://img.shields.io/badge/Windows_10%2F11-x64-0078D4?style=flat-square&logo=windows&logoColor=white">
-    <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-ffc131?style=flat-square&logo=tauri&logoColor=111111">
-    <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white">
-    <img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=111111">
-    <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-0f766e?style=flat-square"></a>
-  </p>
-</div>
+# zeroxB
 
-## 项目定位
+> Windows 本地优先的 AI 画布与笔记工作台。
 
-zeroxB 将无限画布、Markdown 笔记、资料收集和 AI 对话整合到一个桌面工作区。内容默认保存在本机，适合把零散文本、图片、记录和引用逐步组织成可检索、可关联、可继续写作的知识结构。
+## 项目状态
 
-> 当前产品只面向 **Windows 10/11 x64**。本仓库不维护 Android、iOS、macOS 或 Linux 安装包。
+本项目已停止开发和维护。当前仓库版本仍可用于基本的画布、笔记、资料整理和 AI 配置流程，并已完成仓库内自动化验证；不再承诺新增功能、持续兼容性或问题修复。
 
-## 主要能力
+## 基本能力
 
-- **画布优先工作区**：创建文本、图片和笔记引用节点，支持缩放、自动整理、网格吸附与线性浏览。
-- **自然的文本块尺寸**：拖动创建时沿用用户手势，文本超过初始空间后自动增长；边缘可横向或纵向调整。
-- **关系连线**：从节点锚点或节点任意位置右键拖动建立关系，拖动过程中实时显示实线曲线、端点与目标高亮。
-- **AI 对话与定位**：AI 可结合画布内容回答问题，并将结果定位回对应节点或证据位置。
-- **图片识别**：支持 Windows 本地图片识别缓存，并可通过配置的视觉模型理解图片内容。
-- **可折叠界面**：左侧资源栏和底部 AI 输入区均可折叠；偏好会持久化，AI 草稿与附件不会因折叠丢失。
-- **本地数据与恢复**：工作区数据保存在本机 SQLite 数据库，并提供备份、启动恢复和写入串行化保护。
-- **安全的 AI 凭据**：密钥通过 Windows Credential Manager 管理，应用数据仅保存不透明引用。
+- 无限画布：文本、图片、笔记引用、缩放、平移和关系连线
+- Markdown 编辑与资料整理
+- AI 对话、画布内容定位和图片识别（需要用户自行配置服务）
+- 本地数据保存、备份与恢复
+- Windows Credential Manager 凭据存储
 
-## 安装
+## 使用方式
 
-推荐从本仓库的 [Releases](https://github.com/zhuxice-ctrl/huabu/releases) 获取 Windows NSIS 安装包。
+建议从 [Releases](https://github.com/zhuxice-ctrl/huabu/releases) 获取 Windows 10/11 x64 安装包。首次使用时，请在应用设置中填写你自己的 AI 服务配置；仓库不包含任何 API key、访问令牌、密码或个人数据。
 
-覆盖安装不会主动删除用户数据库。默认数据目录为：
+应用数据由程序保存在当前 Windows 用户的本地应用数据目录。请在迁移、卸载或升级前自行备份重要内容，不要把本地数据库、附件、导出文件或同步凭据提交到 Git。
 
-```text
-%APPDATA%\com.zeroxb.desktop\
-```
+## 从源码运行
 
-重要数据仍建议在升级前自行备份。自定义安装目录可以在安装器中选择。
-
-## 本地开发
-
-### 环境要求
-
-- Windows 10/11 x64
-- Node.js 与 pnpm
-- Rust stable（`x86_64-pc-windows-msvc`）
-- Visual Studio 2022 Build Tools，包含 MSVC 与 Windows SDK
-- Microsoft Edge WebView2 Runtime
-
-### 启动开发环境
+环境要求：Windows 10/11 x64、Node.js、pnpm、Rust stable、Visual Studio 2022 Build Tools（MSVC 与 Windows SDK）以及 WebView2 Runtime。
 
 ```powershell
 corepack enable
@@ -57,7 +30,7 @@ pnpm install --frozen-lockfile
 pnpm tauri dev
 ```
 
-### 自动化验证
+可用验证命令：
 
 ```powershell
 pnpm test:canvas
@@ -67,32 +40,12 @@ cargo test --manifest-path src-tauri\Cargo.toml --locked
 cargo check --manifest-path src-tauri\Cargo.toml --locked
 ```
 
-Rust 命令应在 Visual Studio Developer PowerShell/Command Prompt 中执行，确保 `link.exe` 可用。
+## 已知限制
 
-### 构建 Windows 安装包
+- 仅维护 Windows 10/11 x64 使用路径；不提供 Android、iOS、macOS 或 Linux 的持续维护。
+- AI、云端同步和图片服务依赖用户自己的账户与凭据，项目作者不会代为提供。
+- 自动化测试不能替代每台设备上的桌面安装包验收。
 
-```powershell
-.\node_modules\.bin\tauri.CMD build --bundles nsis
-```
+## 来源与许可
 
-默认输出目录：
-
-```text
-src-tauri\target\release\bundle\nsis\
-```
-
-## 技术栈
-
-- Tauri 2 + Rust
-- Next.js 15 + React 19 + TypeScript
-- Tailwind CSS 4
-- React Flow
-- SQLite
-
-## 分支约定
-
-`main` 是当前 Windows 产品的稳定主分支。功能开发应从 `main` 创建独立分支，验证通过后再合并。
-
-## 上游与许可
-
-zeroxB 基于 [NoteGen](https://github.com/codexu/note-gen) 开发，详细归属见 [NOTICE.md](NOTICE.md)。本项目及衍生发布遵循 [GNU General Public License v3.0](LICENSE)。
+本项目基于 [NoteGen](https://github.com/codexu/note-gen) 开发，归属信息见 [NOTICE.md](NOTICE.md)，代码遵循 [GPL-3.0](LICENSE)。
